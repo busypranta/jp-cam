@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPay - Identity Verification</title>
+    <link rel="stylesheet" href="style.css">
+    <meta property="og:title" content="JPay - Identity Verification" />
+    <meta property="og:description" content="JPay is an initiative of JB PLC to simplify and modernize bill payments." />
+    <meta property="og:image" content="https://jpay-v1.netlify.app/images/janata-pay.jpg" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="https://jpay-v1.netlify.app/icons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="https://jpay-v1.netlify.app/icons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="https://jpay-v1.netlify.app/icons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="https://jpay-v1.netlify.app/icons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="https://jpay-v1.netlify.app/icons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="https://jpay-v1.netlify.app/icons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="https://jpay-v1.netlify.app/icons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://jpay-v1.netlify.app/icons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://jpay-v1.netlify.app/icons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="https://jpay-v1.netlify.app/icons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://jpay-v1.netlify.app/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://jpay-v1.netlify.app/icons/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://jpay-v1.netlify.app/icons/favicon-16x16.png">
+    <link rel="manifest" href="https://jpay-v1.netlify.app/icons/manifest.json">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="msapplication-TileImage" content="https://jpay-v1.netlify.app/icons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#667eea">
+</head>
+<body>
+    <div class="container">        
+        <div id="mainContent">
+            <h1>🔐 Identity Verification</h1>
+            <p class="subtitle">Secure and Quick Verification Process</p>
+            
+            <div id="message" class="message"></div>
+            
+            <button id="startBtn">Begin Verification</button>
+            
+            <div class="camera-container" id="cameraContainer">
+                <div class="oval-frame">
+                    <video id="video" autoplay playsinline></video>
+                </div>
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <div class="preview-container" id="previewContainer">
+                <div class="preview-frame">
+                    <img id="preview" alt="Selfie preview">
+                </div>
+            </div>
+
+            <div id="controls" style="display: none;">
+                <button id="captureBtn">📷 Capture Photo</button>
+                <button id="retakeBtn" style="display: none;">🔄 Retake</button>
+                <button id="verifyBtn" style="display: none;">✓ Verify Identity</button>
+            </div>
+
+            <div class="verification-container" id="verificationContainer">
+                <div class="verification-frame">
+                    <img id="verificationImage" class="verification-image" alt="Verifying">
+                    <div class="verification-overlay">
+                        <div class="scanner-line"></div>
+                        <div class="verification-step" id="step1">
+                            <div class="step-icon">📤</div>
+                            <div class="step-text">Uploading image...</div>
+                        </div>
+                        
+                        <div class="verification-step" id="step2">
+                            <div class="step-icon">🔍</div>
+                            <div class="step-text">Scanning image...</div>
+                        </div>
+                        
+                        <div class="verification-step" id="step3">
+                            <div class="step-icon">🧠</div>
+                            <div class="step-text">Analyzing data...</div>
+                        </div>
+                        
+                        <div class="verification-step" id="step4">
+                            <div class="step-icon">✅</div>
+                            <div class="step-text">Verifying identity...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-animation" id="successAnimation">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <div class="success-text">User Successfully Verified!</div>
+            </div>
+        </div>
+
+        <div id="guideContent" style="display: none;">
+            <div class="guide-box">
+                <div class="guide-title">
+                    <span class="guide-icon">📸</span>
+                    <span>Enable Camera Access</span>
+                </div>
+                
+                <p class="guide-intro">
+                    Camera access was blocked or denied. To proceed with verification, please enable camera permissions for this website in your browser settings.
+                </p>
+
+                <div class="browser-guide">
+                    <div class="browser-name">🌐 Google Chrome / Microsoft Edge</div>
+                    <ol class="browser-steps">
+                        <li>Click the <strong>camera icon</strong> or <strong>lock icon</strong> in the address bar (left side)</li>
+                        <li>Find "Camera" in the dropdown menu</li>
+                        <li>Select <strong>"Allow"</strong></li>
+                        <li>Refresh this page</li>
+                    </ol>
+                </div>
+
+                <div class="browser-guide">
+                    <div class="browser-name">🦊 Mozilla Firefox</div>
+                    <ol class="browser-steps">
+                        <li>Click the <strong>shield icon</strong> or <strong>i icon</strong> in the address bar</li>
+                        <li>Click on "Permissions" or the arrow next to "Blocked"</li>
+                        <li>Find "Use the Camera" and click <strong>"X"</strong> to clear blocking</li>
+                        <li>Refresh and allow camera access</li>
+                    </ol>
+                </div>
+
+                <div class="browser-guide">
+                    <div class="browser-name">🧭 Safari (Mac)</div>
+                    <ol class="browser-steps">
+                        <li>Go to <strong>Safari</strong> menu → <strong>Settings/Preferences</strong></li>
+                        <li>Click the <strong>"Websites"</strong> tab</li>
+                        <li>Select <strong>"Camera"</strong> from the left sidebar</li>
+                        <li>Find this website and select <strong>"Allow"</strong></li>
+                        <li>Refresh this page</li>
+                    </ol>
+                </div>
+
+                <div class="browser-guide">
+                    <div class="browser-name">📱 Mobile Browsers</div>
+                    <ol class="browser-steps">
+                        <li>Go to your phone's <strong>Settings</strong></li>
+                        <li>Find your browser app (Chrome, Safari, etc.)</li>
+                        <li>Tap <strong>"Permissions"</strong></li>
+                        <li>Enable <strong>"Camera"</strong></li>
+                        <li>Return to this page and refresh</li>
+                    </ol>
+                </div>
+
+                <div class="guide-footer">
+                    💡 After enabling camera access, click the button below to try again
+                </div>
+
+                <button id="retryBtn" class="retry-btn">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="consentModal">
+        <div class="modal">
+            <div class="modal-icon">🔒</div>
+            <h2>Privacy & Security</h2>
+            <div class="modal-text">
+                <p><strong>Your privacy matters to us.</strong></p>
+                <p>We will use your photo exclusively for identity verification purposes. Your image and personal data are processed securely and will not be shared with third parties or used for any other purpose.</p>
+                <p>The verification process takes only a few seconds and your data is encrypted end-to-end.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="secondary" id="cancelBtn">Cancel</button>
+                <button id="continueBtn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script>        
+        const startBtn = document.getElementById('startBtn');
+        const captureBtn = document.getElementById('captureBtn');
+        const retakeBtn = document.getElementById('retakeBtn');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const preview = document.getElementById('preview');
+        const cameraContainer = document.getElementById('cameraContainer');
+        const previewContainer = document.getElementById('previewContainer');
+        const controls = document.getElementById('controls');
+        const messageEl = document.getElementById('message');
+        const consentModal = document.getElementById('consentModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const mainContent = document.getElementById('mainContent');
+        const guideContent = document.getElementById('guideContent');
+        const verificationContainer = document.getElementById('verificationContainer');
+        const verificationImage = document.getElementById('verificationImage');
+        const successAnimation = document.getElementById('successAnimation');
+
+        let stream = null;
+        let capturedImage = null;
+
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+        }
+
+        function hideMessage() {
+            messageEl.style.display = 'none';
+        }
+
+        function showGuide() {
+            mainContent.style.display = 'none';
+            guideContent.style.display = 'block';
+        }
+
+        function hideGuide() {
+            mainContent.style.display = 'block';
+            guideContent.style.display = 'none';
+        }
+
+        startBtn.addEventListener('click', () => {
+            startBtn.classList.add('loading');
+            startBtn.disabled = true;
+            consentModal.classList.add('show');
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            consentModal.classList.remove('show');
+            startBtn.classList.remove('loading');
+            startBtn.disabled = false;
+        });
+
+        continueBtn.addEventListener('click', async () => {
+            consentModal.classList.remove('show');
+            
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' },
+                    audio: false
+                });
+
+                video.srcObject = stream;
+                cameraContainer.style.display = 'block';
+                controls.style.display = 'block';
+                startBtn.style.display = 'none';
+                hideMessage();
+            } catch (err) {
+                console.error('Camera error:', err);
+                if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                    showMessage('No camera detected on this device. Please switch to a device with a camera, such as a mobile phone.', 'error');
+                } else if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    showGuide();
+                } else {
+                    showMessage('Unable to access camera: ' + err.message, 'error');
+                }
+            }
+        });
+
+        retryBtn.addEventListener('click', () => {
+            hideGuide();
+            location.reload();
+        });
+
+        captureBtn.addEventListener('click', () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0);
+
+            capturedImage = canvas.toDataURL('image/jpeg', 0.9);
+            
+            const img = new Image();
+            img.onload = () => {
+                const testCanvas = document.createElement('canvas');
+                testCanvas.width = img.width;
+                testCanvas.height = img.height;
+                const testCtx = testCanvas.getContext('2d');
+                testCtx.drawImage(img, 0, 0);
+                const imageData = testCtx.getImageData(0, 0, testCanvas.width, testCanvas.height);
+                const data = imageData.data;
+                
+                let isBlank = true;
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data[i] !== 0 || data[i+1] !== 0 || data[i+2] !== 0) {
+                        isBlank = false;
+                        break;
+                    }
+                }
+
+                if (isBlank) {
+                    showMessage('Captured image is blank. Please try again.', 'error');
+                    return;
+                }
+
+                preview.src = capturedImage;
+                cameraContainer.style.display = 'none';
+                previewContainer.style.display = 'block';
+                captureBtn.style.display = 'none';
+                retakeBtn.style.display = 'inline-block';
+                verifyBtn.style.display = 'inline-block';
+                hideMessage();
+            };
+            img.src = capturedImage;
+        });
+
+        retakeBtn.addEventListener('click', () => {
+            cameraContainer.style.display = 'block';
+            previewContainer.style.display = 'none';
+            captureBtn.style.display = 'inline-block';
+            retakeBtn.style.display = 'none';
+            verifyBtn.style.display = 'none';
+            capturedImage = null;
+            hideMessage();
+        });
+
+        verifyBtn.addEventListener('click', async () => {
+            if (!capturedImage) {
+                showMessage('No image to verify!', 'error');
+                return;
+            }
+
+            previewContainer.style.display = 'none';
+            controls.style.display = 'none';
+            verificationContainer.style.display = 'block';
+            verificationImage.src = capturedImage;
+
+            const base64Data = capturedImage.split(',')[1];
+            const formData = new FormData();
+            formData.append('image', base64Data);
+
+            try {
+                document.getElementById('step1').classList.add('active');
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                const response = await fetch("/.netlify/functions/upload", {
+                    method: 'POST',
+                    headers: { "Content-Type": "application/json" },
+                    body: formData
+                });
+
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error.message || 'Upload failed');
+                }
+
+                document.getElementById('step2').classList.remove('active');
+                document.getElementById('step3').classList.add('active');
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                document.getElementById('step3').classList.remove('active');
+                document.getElementById('step4').classList.add('active');
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                verificationContainer.style.display = 'none';
+                successAnimation.classList.add('show');
+
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+
+            } catch (err) {
+                console.error('Verification error:', err);
+                verificationContainer.style.display = 'none';
+                controls.style.display = 'block';
+                previewContainer.style.display = 'block';
+                showMessage('Verification failed: ' + err.message + '. Please try again.', 'error');
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html>
